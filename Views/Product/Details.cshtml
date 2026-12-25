@@ -1,0 +1,24 @@
+﻿@model LapTrinhWeb.Models.Product
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card shadow border-0 rounded-4 overflow-hidden mt-4">
+    <div class="row g-0">
+        <div class="col-md-5">
+            <img src="@Model.ImageUrl" class="img-fluid h-100 w-100" alt="@Model.ProductName" style="object-fit: cover; min-height: 300px;">
+        </div>
+        <div class="col-md-7">
+            <div class="card-body p-4 d-flex flex-column h-100">
+                <h2 class="fw-bold mb-3" style="color: #6f4e37;">@Model.ProductName</h2>
+                <h4 class="text-danger fw-bold mb-4">Giá: @String.Format("{0:N0}", Model.Price) VNĐ</h4>
+                <p class="fs-5 text-secondary mb-4"><strong>Mô tả chi tiết:</strong> @Model.Description</p>
+                <div class="mt-auto d-flex flex-wrap gap-2">
+                    <a href="@Url.Action("AddToCart", "Cart", new { id = Model.ProductID })" class="btn btn-tea px-4 py-2 fw-bold">Cho vào giỏ hàng</a>
+                    <a href="@Url.Action("Index", "Cart")" class="btn btn-warning px-4 py-2 fw-bold">Xem giỏ hàng</a>
+                    <a href="@Url.Action("Index", "Product")" class="btn btn-secondary px-4 py-2">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model LapTrinhWeb.Models.User
+@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-header text-white text-center py-3 rounded-top-4" style="background-color: #8d5524;">
+                <h4 class="mb-0">Tạo Tài Khoản Mới</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+                @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và tên</label>
+                        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", placeholder = "Nhập họ tên đầy đủ", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên đăng nhập</label>
+                        @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Nhập username", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", placeholder = "example@gmail.com" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mật khẩu</label>
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu", required = "required" })
+                    </div>
+                    <button type="submit" class="btn btn-tea w-100 py-2 fw-bold">Đăng Ký</button>
+                }
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("Login", "Account")" class="text-muted">Quay lại đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

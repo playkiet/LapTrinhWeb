@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-header text-white text-center py-3 rounded-top-4" style="background-color: #6f4e37;">
+                <h4 class="mb-0">Đăng Nhập Hệ Thống</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+                @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên đăng nhập</label>
+                        <input type="text" name="username" class="form-control" placeholder="Nhập username (vd: admin)" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mật khẩu</label>
+                        <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+                    </div>
+                    <button type="submit" class="btn btn-tea w-100 py-2 fw-bold">Đăng Nhập</button>
+                }
+                <div class="text-center mt-3">
+                    <span>Chưa có tài khoản? </span>
+                    <a href="@Url.Action("Register", "Account")" class="fw-bold" style="color: #6f4e37;">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

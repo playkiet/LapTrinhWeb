@@ -1,0 +1,51 @@
+﻿@model IEnumerable<LapTrinhWeb.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2 class="fw-bold mb-4" style="color: #6f4e37;">Giỏ Hàng Của Bạn</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Giỏ hàng hiện đang trống. <a href="@Url.Action("Index", "Product")" class="alert-link">Chọn mua trà sữa ngay!</a></div>
+}
+else
+{
+    <div class="card shadow-sm border-0 rounded-4 p-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá tiền</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.ProductName</td>
+                        <td>@String.Format("{0:N0}", item.Price) VNĐ</td>
+                        <td>@item.Quantity</td>
+                        <td class="text-danger fw-bold">@String.Format("{0:N0}", item.Total) VNĐ</td>
+                        <td>
+                            <a href="@Url.Action("Remove", "Cart", new { id = item.ProductID })" class="btn btn-sm btn-outline-danger">Gỡ bỏ</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-between align-items-center mt-3 px-2">
+            <h4>Tổng tiền: <span class="text-danger fw-bold">@String.Format("{0:N0}", ViewBag.TotalAmount) VNĐ</span></h4>
+            <div class="d-flex gap-2">
+                <a href="@Url.Action("Index", "Product")" class="btn btn-secondary">Tiếp tục mua</a>
+                @using (Html.BeginForm("Checkout", "Cart", FormMethod.Post))
+                {
+                    <button type="submit" class="btn btn-tea fw-bold px-4">Thanh Toán</button>
+                }
+            </div>
+        </div>
+    </div>
+}
